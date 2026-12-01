@@ -10,6 +10,7 @@ from .valve_terms import service as recall
 from .coupling_gate import service as gate
 from .pressure_order import service as order
 from .depot_issue import service as dispatch
+from .requisition.service import is_requisition_body, run_requisition
 
 
 class ValveDesk:
@@ -62,6 +63,8 @@ class ValveDesk:
         return query, frame, entry, admitted, denials, offers, visibility
 
     def decide(self, raw, actor):
+        if is_requisition_body(raw):
+            return self.requisition(raw, actor)
         query, frame, entry, admitted, denials, offers, visibility = self._read(raw, actor)
         choice = order.rank(query,offers,entry,frame)
         overview = recall.compare_recall(query,offers)
@@ -71,6 +74,13 @@ class ValveDesk:
         receipt = dispatch.seal_receipt(payload,request_id)
         next_turn = (query.session,query.turn,visibility,next_anchor) if query.session else None
         return self.store.record(actor.key,request_id,entry.catalog_revision,receipt,next_turn)
+
+    def requisition(self, raw, actor):
+        """Open a multi-item emergency repair requisition and return its receipt."""
+        return run_requisition(self, raw, actor)
+
+    create_requisition = requisition
+    issue_requisition = requisition
 
     def batch(self, body, actor):
         submitted = rows(body, 'queries', 30)

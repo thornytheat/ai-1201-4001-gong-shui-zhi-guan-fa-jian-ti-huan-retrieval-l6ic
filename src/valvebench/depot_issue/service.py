@@ -83,3 +83,10 @@ def classify_audit(payload):
     return {'is_operational':not recorded['manual'],
             'checked_reasons':recorded['record_reasons'],
             'has_operational_evidence':bool(recorded['operation_metrics'])}
+
+
+# Multi-item emergency requisition planning lives in ``valvebench.requisition``;
+# re-export the pure planner entry points here so the depot-issue workflow
+# surface stays the single place tests and operators import from.
+from ..requisition.planner import plan_requisition, solve_order  # noqa: E402
+from ..requisition.contracts import RequisitionOrder, Policy  # noqa: E402

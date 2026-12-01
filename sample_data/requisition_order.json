@@ -1,0 +1,30 @@
+{
+  "at": 12000,
+  "order_id": "URG-DEMO-2026-001",
+  "lines": [
+    {
+      "id": "L1-DN50",
+      "text": "蓝标 ＤＮ５０ 隔离阀",
+      "context": {
+        "fit": "flange-50",
+        "range": [1, 16],
+        "pressure_bar": 13,
+        "seal": "EPDM",
+        "quantity": 2,
+        "zone": "river-east"
+      }
+    },
+    {
+      "id": "L2-DN25",
+      "text": "１寸 球阀",
+      "context": {
+        "fit": "thread-25",
+        "range": [0, 20],
+        "pressure_bar": 10,
+        "seal": "NBR",
+        "quantity": 1,
+        "zone": "dock"
+      }
+    }
+  ]
+}

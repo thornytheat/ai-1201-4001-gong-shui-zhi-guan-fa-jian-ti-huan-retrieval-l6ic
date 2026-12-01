@@ -31,3 +31,29 @@ Compose 使用固定时钟的演示档案，端口只绑定本机。演示请求
 `cli seed` 写入初始示例，`cli publish FILE` 发布增量，`cli versions` 查看切换历史。
 `cli replacement FILE` 执行在线决策，`cli inspect FILE` 查看分模块证据，`cli rollback FILE` 恢复历史快照。
 `FILE` 支持 `-` 作为标准输入。CLI 命令通过 `PYTHONPATH=src python3 -m valvebench.cli` 调用。
+
+## 多件抢修领料单
+
+从同一检索入口提交多行领料单（`POST /requisition`，或在 `POST /replacement` 请求体中带 `lines`），
+回执给出各柜实际取货量。规划扫描全部安全放行档案，不受召回预算与 `limit` 截断影响；
+接口规格、耐压、密封不符的阀件不计入可配数量。单柜能配齐时，系统在“少开柜早出发”与
+“两柜使用巡检记录更扎实的阀件”之间按效用仲裁；单柜不足时合格库存凑得齐就出整单，凑不齐转人工。
+各柜对账只认本单选中方案实际分到的件数。完整契约见 [docs/SPEC.md](docs/SPEC.md)。
+
+```sh
+PYTHONPATH=src python3 -m valvebench.cli --db /tmp/req-demo.sqlite seed \
+  --sample sample_data/requisition_cards.json
+PYTHONPATH=src python3 -m valvebench.cli --db /tmp/req-demo.sqlite requisition \
+  sample_data/requisition_order.json
+```
+
+HTTP 演示（固定时钟档案，本机端口）：
+
+```sh
+PYTHONPATH=src python3 -m valvebench.api --db /tmp/req-demo-http.sqlite \
+  --sample sample_data/requisition_cards.json --port 18211
+curl -s -H 'Authorization: Bearer field-demo-local' \
+  -H 'Content-Type: application/json' \
+  --data @sample_data/requisition_order.json http://127.0.0.1:18211/requisitions
+```
+

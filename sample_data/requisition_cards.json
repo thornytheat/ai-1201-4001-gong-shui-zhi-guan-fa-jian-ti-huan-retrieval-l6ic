@@ -1,0 +1,202 @@
+{
+  "actor": "water-desk",
+  "roles": [
+    "depot"
+  ],
+  "clock": 12000,
+  "effective": 9600,
+  "initial": {
+    "records": [
+      {
+        "id": "req-c1-l1",
+        "label": "isolating valve DN50",
+        "group": "gate",
+        "text": "isolating valve DN50",
+        "tags": [
+          "water shutoff"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "profiles": [
+            "flange-50"
+          ],
+          "range": [
+            1,
+            16
+          ],
+          "pressure_bar": 16,
+          "part_no": "WF-50-WEAK",
+          "shelf": "C01",
+          "on_hand": 12,
+          "seals": [
+            "EPDM"
+          ],
+          "quality": 0.2,
+          "checks": 0,
+          "zone": "river-east"
+        }
+      },
+      {
+        "id": "req-c1-l2",
+        "label": "ball valve 1 inch",
+        "group": "ball",
+        "text": "ball valve 1 inch",
+        "tags": [],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "profiles": [
+            "thread-25"
+          ],
+          "range": [
+            0,
+            20
+          ],
+          "pressure_bar": 16,
+          "part_no": "BR-25-WEAK",
+          "shelf": "C01",
+          "on_hand": 6,
+          "seals": [
+            "NBR"
+          ],
+          "quality": 0.2,
+          "checks": 0,
+          "zone": "dock"
+        }
+      },
+      {
+        "id": "req-c2-l1",
+        "label": "isolating valve DN50 with inspection records",
+        "group": "gate",
+        "text": "isolating valve DN50 inspection record",
+        "tags": [
+          "water shutoff",
+          "inspected"
+        ],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 10400,
+        "meta": {
+          "profiles": [
+            "flange-50"
+          ],
+          "range": [
+            1,
+            16
+          ],
+          "pressure_bar": 16,
+          "part_no": "WF-50-INSPECTED",
+          "shelf": "C02",
+          "on_hand": 12,
+          "seals": [
+            "EPDM"
+          ],
+          "quality": 0.95,
+          "checks": 24,
+          "zone": "river-east"
+        }
+      },
+      {
+        "id": "req-bad-pressure",
+        "label": "isolating valve DN50 low rating",
+        "group": "gate",
+        "text": "isolating valve DN50",
+        "tags": [],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "profiles": [
+            "flange-50"
+          ],
+          "range": [
+            1,
+            16
+          ],
+          "pressure_bar": 10,
+          "part_no": "WF-50-LOW-RATING",
+          "shelf": "C03",
+          "on_hand": 9,
+          "seals": [
+            "EPDM"
+          ],
+          "quality": 0.9,
+          "checks": 20,
+          "zone": "river-east"
+        }
+      },
+      {
+        "id": "req-bad-seal",
+        "label": "isolating valve DN50 NBR seal",
+        "group": "gate",
+        "text": "isolating valve DN50",
+        "tags": [],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "profiles": [
+            "flange-50"
+          ],
+          "range": [
+            1,
+            16
+          ],
+          "pressure_bar": 16,
+          "part_no": "WF-50-NBR-SEAL",
+          "shelf": "C03",
+          "on_hand": 9,
+          "seals": [
+            "NBR"
+          ],
+          "quality": 0.9,
+          "checks": 20,
+          "zone": "river-east"
+        }
+      },
+      {
+        "id": "req-zero-stock",
+        "label": "isolating valve DN50 out of stock",
+        "group": "gate",
+        "text": "isolating valve DN50",
+        "tags": [],
+        "roles": [],
+        "begin": 9600,
+        "until": 21600,
+        "updated": 9950,
+        "meta": {
+          "profiles": [
+            "flange-50"
+          ],
+          "range": [
+            1,
+            16
+          ],
+          "pressure_bar": 16,
+          "part_no": "WF-50-ZERO",
+          "shelf": "C03",
+          "on_hand": 0,
+          "seals": [
+            "EPDM"
+          ],
+          "quality": 0.99,
+          "checks": 40,
+          "zone": "river-east"
+        }
+      }
+    ],
+    "rules": [],
+    "signals": [],
+    "campaigns": [],
+    "exposures": [],
+    "config": {}
+  }
+}
